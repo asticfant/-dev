@@ -5,185 +5,112 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Directors — Cinema Vue</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dir-card { cursor: pointer; }
+    .modal-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 999; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+    .modal-bg.is-open { display: flex; opacity: 1; }
+    .modal { background: var(--surface, #121212); border: 1px solid var(--outline, #2a2a2a); border-radius: 8px; max-width: 600px; width: 90%; overflow: hidden; position: relative; }
+    .modal__close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: #fff; font-size: 24px; cursor: pointer; z-index: 10; }
+    .modal__img { width: 100%; height: 300px; object-fit: cover; }
+    .modal__body { padding: 30px; }
+    .modal__title { margin: 10px 0; font-size: 24px; color: var(--primary, #d6181f); }
+    .modal__excerpt { color: #ccc; line-height: 1.6; margin-bottom: 20px; }
+  </style>
 </head>
 <body>
-
-<div id="search-overlay" class="search-overlay">
-  <button class="search-overlay__close">&times;</button>
-  <div class="search-overlay__inner">
-    <input class="search-overlay__input" type="text" placeholder="Search films, directors, reviews…" autocomplete="off">
-    <p class="search-overlay__hint">Press Enter to search &nbsp;·&nbsp; Esc to close</p>
-  </div>
-</div>
 
 <nav class="nav">
   <div class="nav__inner">
     <a href="index.html" class="nav__logo">Cinema Vue</a>
     <ul class="nav__links">
       <li><a href="critiques.html" class="nav__link">Critiques</a></li>
-      <li><a href="features.html" class="nav__link">Features</a></li>
-      <li><a href="directors.html" class="nav__link">Directors</a></li>
-      <li><a href="archives.html" class="nav__link">Archives</a></li>
+      <li><a href="directors.html" class="nav__link is-active">Directors</a></li>
     </ul>
     <div class="nav__actions">
-      <button class="nav__icon" data-search-open aria-label="Search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
-      <button class="nav__icon" aria-label="Account">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </button>
-      <button class="nav__hamburger" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
-  </div>
-  <div class="nav__mobile">
-    <a href="critiques.html" class="nav__link">Critiques</a>
-    <a href="features.html" class="nav__link">Features</a>
-    <a href="directors.html" class="nav__link">Directors</a>
-    <a href="archives.html" class="nav__link">Archives</a>
   </div>
 </nav>
 
-<!-- Page Header -->
-<div class="wrap">
-  <div class="page-hero">
-    <p class="page-hero__eyebrow">Cinema Vue</p>
-    <h1 class="page-hero__title">Masters of the Lens</h1>
-    <p class="page-hero__sub">An ongoing study of the directors whose bodies of work constitute the grammar of modern cinema — from their earliest shorts to their most recent masterworks.</p>
-  </div>
-</div>
+<main id="app-content">
 
-<!-- Featured Director -->
-<section class="section--sm">
   <div class="wrap">
-    <div class="dir-featured">
-      <div class="dir-featured__thumb">
-        <img src="images/dir01-600x800.jpg" alt="Sofia Coppola">
-      </div>
-      <div>
-        <p class="dir-featured__badge">Director of the Month</p>
-        <h2 class="dir-featured__name">Sofia Coppola</h2>
-        <p class="dir-featured__bio">Few directors have so precisely mapped the interior landscape of female alienation. Coppola's cinema is one of measured melancholy, where the surfaces of luxury conceal profound emptiness, and beauty itself becomes a form of entrapment. Her films resist narrative urgency in favor of texture, mood, and an almost painful attentiveness to the overlooked moment.</p>
-        <div class="dir-featured__stats">
-          <div>
-            <p class="dir-stat__num">9</p>
-            <p class="dir-stat__label">Feature Films</p>
-          </div>
-          <div>
-            <p class="dir-stat__num">3</p>
-            <p class="dir-stat__label">Awards</p>
-          </div>
-          <div>
-            <p class="dir-stat__num">26</p>
-            <p class="dir-stat__label">Years Active</p>
-          </div>
-        </div>
-        <a href="editorial.html" class="btn btn--primary">Read Director Profile</a>
-      </div>
+    <div class="page-hero">
+      <p class="page-hero__eyebrow">Cinema Vue</p>
+      <h1 class="page-hero__title">Masters of the Lens</h1>
+      <p class="page-hero__sub">An ongoing study of the directors whose bodies of work constitute the grammar of modern cinema — from their earliest shorts to their most recent masterworks.</p>
     </div>
   </div>
-</section>
 
-<!-- Directors Grid -->
-<section class="section--sm">
-  <div class="wrap">
-    <div class="filter-tabs">
-      <button class="filter-tab is-active">All Directors</button>
-      <button class="filter-tab">Contemporary</button>
-      <button class="filter-tab">Classic Era</button>
-      <button class="filter-tab">International</button>
-      <button class="filter-tab">Documentary</button>
+  <section class="section--sm">
+    <div class="wrap">
+      <div class="dir-featured">
+        <div class="dir-featured__thumb">
+          <img src="images/dir01-600x800.jpg" alt="Sofia Coppola">
+        </div>
+        <div>
+          <p class="dir-featured__badge">Director of the Month</p>
+          <h2 class="dir-featured__name">Sofia Coppola</h2>
+          <p class="dir-featured__bio">Few directors have so precisely mapped the interior landscape of female alienation. Coppola's cinema is one of measured melancholy, where the surfaces of luxury conceal profound emptiness, and beauty itself becomes a form of entrapment. Her films resist narrative urgency in favor of texture, mood, and an almost painful attentiveness to the overlooked moment.</p>
+          <div class="dir-featured__stats">
+            <div>
+              <p class="dir-stat__num">9</p>
+              <p class="dir-stat__label">Feature Films</p>
+            </div>
+            <div>
+              <p class="dir-stat__num">3</p>
+              <p class="dir-stat__label">Awards</p>
+            </div>
+            <div>
+              <p class="dir-stat__num">26</p>
+              <p class="dir-stat__label">Years Active</p>
+            </div>
+          </div>
+          <a href="editorial.html?article=coppola" class="btn btn--primary">Read Director Profile</a>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="grid-4">
-
-      <div class="dir-card">
-        <div class="dir-card__thumb">
-          <img src="images/dir10-400x533.jpg" alt="Mira Chen">
-        </div>
-        <p class="dir-card__name">Mira Chen</p>
-        <p class="dir-card__role">Contemporary · Chinese-American</p>
-        <p class="dir-card__bio">Known for her formally rigorous explorations of diaspora identity and domestic space. Her debut feature won the Palme d'Or at 29.</p>
+  <section class="section--sm">
+    <div class="wrap">
+      <div class="filter-tabs" data-group="directors">
+        <button class="filter-tab is-active" data-filter="all">All Directors</button>
+        <button class="filter-tab" data-filter="Contemporary">Contemporary</button>
+        <button class="filter-tab" data-filter="Classic">Classic Era</button>
       </div>
 
-      <div class="dir-card">
-        <div class="dir-card__thumb">
-          <img src="images/dir11-400x533.jpg" alt="Wim Wenders">
+      <div class="grid-4">
+        <div class="dir-card" data-category="Contemporary" data-modal="true" data-article="coppola" data-title="Sofia Coppola" data-img="images/coppola.jpg" data-tag="Contemporary · American" data-excerpt="Few directors have so precisely mapped the interior landscape of female alienation. Coppola's cinema is one of measured melancholy, where the surfaces of luxury conceal profound emptiness.">
+          <div class="dir-card__thumb">
+            <img src="images/coppola.jpg" alt="Sofia Coppola">
+          </div>
+          <p class="dir-card__name">Sofia Coppola</p>
+          <p class="dir-card__role">Contemporary · American</p>
+          <p class="dir-card__bio">Maps the interior landscape of female alienation with measured melancholy, where luxury conceals profound emptiness.</p>
         </div>
-        <p class="dir-card__name">Wim Wenders</p>
-        <p class="dir-card__role">Classic Era · German</p>
-        <p class="dir-card__bio">The poet laureate of road movies and urban longing. His road trilogy remains one of the most sustained meditations on masculine displacement in cinema.</p>
-      </div>
 
-      <div class="dir-card">
-        <div class="dir-card__thumb">
-          <img src="images/dir12-400x533.jpg" alt="Wes Anderson">
+        <div class="dir-card" data-category="Contemporary" data-modal="true" data-article="nolan" data-title="Christopher Nolan" data-img="images/nolan.jpg" data-tag="Contemporary · British-American" data-excerpt="A visionary director who masterfully blends complex concepts of time, memory, and identity with massive blockbuster scale.">
+          <div class="dir-card__thumb">
+            <img src="images/nolan.jpg" alt="Christopher Nolan">
+          </div>
+          <p class="dir-card__name">Christopher Nolan</p>
+          <p class="dir-card__role">Contemporary · British-American</p>
+          <p class="dir-card__bio">A visionary director who masterfully blends complex concepts of time, memory, and identity with massive blockbuster scale.</p>
         </div>
-        <p class="dir-card__name">Wes Anderson</p>
-        <p class="dir-card__role">Contemporary · American</p>
-        <p class="dir-card__bio">A singular aesthetic architect whose perfectly symmetrical frames conceal the most devastating emotional content in contemporary American cinema.</p>
-      </div>
 
-      <div class="dir-card">
-        <div class="dir-card__thumb">
-          <img src="images/dir13-400x533.jpg" alt="Nuri Bilge Ceylan">
+        <div class="dir-card" data-category="Classic" data-modal="true" data-article="scorsese" data-title="Martin Scorsese" data-img="images/scorsese.jpg" data-tag="Classic Era · American" data-excerpt="One of the greatest living legends of cinema, chronicling crime, faith, and the dark side of the American dream with unmatched kinetic energy.">
+          <div class="dir-card__thumb">
+            <img src="images/scorsese.jpg" alt="Martin Scorsese">
+          </div>
+          <p class="dir-card__name">Martin Scorsese</p>
+          <p class="dir-card__role">Classic Era · American</p>
+          <p class="dir-card__bio">One of the greatest living legends of cinema, chronicling crime, faith, and the dark side of the American dream with unmatched kinetic energy.</p>
         </div>
-        <p class="dir-card__name">Nuri Bilge Ceylan</p>
-        <p class="dir-card__role">Contemporary · Turkish</p>
-        <p class="dir-card__bio">His monumental three-hour epics expand the possibilities of cinema's relationship to literature, philosophy, and the natural landscape of Anatolia.</p>
       </div>
-
-      <div class="dir-card">
-        <div class="dir-card__thumb">
-          <img src="images/dir14-400x533.jpg" alt="Wong Kar-wai">
-        </div>
-        <p class="dir-card__name">Wong Kar-wai</p>
-        <p class="dir-card__role">Contemporary · Hong Kong</p>
-        <p class="dir-card__bio">Cinema's supreme elegist. His fractured chronologies and impressionistic style have redefined how we understand time, memory, and romantic longing on screen.</p>
-      </div>
-
-      <div class="dir-card">
-        <div class="dir-card__thumb">
-          <img src="images/dir15-400x533.jpg" alt="Agnès Varda">
-        </div>
-        <p class="dir-card__name">Agnès Varda</p>
-        <p class="dir-card__role">Classic Era · French-Belgian</p>
-        <p class="dir-card__bio">The grandmother of the French New Wave whose essayistic documentaries and fiction films demolished the boundaries between life, art, and cinema for good.</p>
-      </div>
-
-      <div class="dir-card">
-        <div class="dir-card__thumb">
-          <img src="images/dir16-400x533.jpg" alt="Martin Scorsese">
-        </div>
-        <p class="dir-card__name">Martin Scorsese</p>
-        <p class="dir-card__role">Contemporary · American</p>
-        <p class="dir-card__bio">The supreme chronicler of American masculine psychology, whose late-career works show an artist who has grown in wisdom and formal mastery with every passing decade.</p>
-      </div>
-
-      <div class="dir-card">
-        <div class="dir-card__thumb">
-          <img src="images/dir17-400x533.jpg" alt="Naomi Kawase">
-        </div>
-        <p class="dir-card__name">Naomi Kawase</p>
-        <p class="dir-card__role">Contemporary · Japanese</p>
-        <p class="dir-card__bio">A filmmaker of rare spiritual intensity whose intimate documentaries and fiction films explore the porous boundary between the human and natural worlds.</p>
-      </div>
-
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Newsletter -->
-<div class="newsletter">
-  <p class="label label--white newsletter__eyebrow">The Mist Frame Newsletter</p>
-  <h2 class="newsletter__title">Stay in the Frame.</h2>
-  <p class="newsletter__sub">Monthly deep-dives into a director's complete filmography — plus the news that serious cinephiles actually care about.</p>
-  <form class="newsletter__form" onsubmit="return false;">
-    <input class="newsletter__input" type="email" placeholder="Email Address">
-    <button class="newsletter__submit">Subscribe</button>
-  </form>
-</div>
+</main>
 
 <footer class="footer">
   <div class="footer__inner">
@@ -191,15 +118,41 @@
       <span class="footer__logo">Cinema Vue</span>
       <span class="footer__copy">&copy; 2026 Cinema Vue. The Silent Frame.</span>
     </div>
-    <nav class="footer__links">
-      <a href="#" class="footer__link">Privacy Policy</a>
-      <a href="#" class="footer__link">Terms of Service</a>
-      <a href="#" class="footer__link">Contact</a>
-      <a href="#" class="footer__link">Newsletter</a>
-    </nav>
   </div>
 </footer>
 
+<div id="modal-bg" class="modal-bg">
+  <div class="modal">
+    <button class="modal__close">&times;</button>
+    <img class="modal__img" src="" alt="Director Image">
+    <div class="modal__body">
+      <span class="label modal__tag"></span>
+      <h2 class="modal__title"></h2>
+      <p class="modal__excerpt"></p>
+      <div class="modal__foot" style="margin-top: 20px;">
+        <a id="modal-dynamic-link" href="#" class="btn btn--primary">Read Article</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/filmler.js"></script>
+<script src="js/makaleler.js"></script>
+<script src="js/render.js"></script>
 <script src="js/main.js"></script>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.dir-card');
+    if (card) {
+      const articleId = card.dataset.article;
+      const modalLink = document.getElementById('modal-dynamic-link');
+      if (modalLink && articleId) {
+        modalLink.href = 'editorial.html?article=' + articleId;
+      }
+    }
+  });
+</script>
+
 </body>
 </html>

@@ -1,377 +1,432 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cinema Vue — The Silent Frame</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-<div id="search-overlay" class="search-overlay">
-  <button class="search-overlay__close" aria-label="Close search">&#x2715;</button>
-  <div class="search-overlay__inner">
-    <input class="search-overlay__input" type="text" placeholder="Search films, directors, reviews…" autocomplete="off">
-    <p class="search-overlay__hint">Press Enter to search &nbsp;·&nbsp; Esc to close</p>
-  </div>
-</div>
-
-<nav class="nav" aria-label="Main navigation">
-  <div class="nav__inner">
-    <a href="index.html" class="nav__logo">Cinema Vue</a>
-    <ul class="nav__links" role="list">
-      <li><a href="critiques.html" class="nav__link">Critiques</a></li>
-      <li><a href="features.html" class="nav__link">Features</a></li>
-      <li><a href="directors.html" class="nav__link">Directors</a></li>
-      <li><a href="archives.html" class="nav__link">Archives</a></li>
-    </ul>
-    <div class="nav__actions">
-      <button class="nav__icon" data-search-open aria-label="Search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
-      <button class="nav__icon" aria-label="Account">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </button>
-      <button class="nav__hamburger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-  <div class="nav__mobile">
-    <a href="critiques.html" class="nav__link">Critiques</a>
-    <a href="features.html" class="nav__link">Features</a>
-    <a href="directors.html" class="nav__link">Directors</a>
-    <a href="archives.html" class="nav__link">Archives</a>
-  </div>
-</nav>
-
-<main id="app-content">
-
-  <section class="hero">
-    <img class="hero__bg" src="images/cinema01-1440x560.jpg" alt="">
-    <div class="hero__overlay"></div>
-    <div class="hero__content">
-      <p class="hero__eyebrow">Featured Story</p>
-      <h1 class="hero__title">The Architecture of Silence: A New Wave of Storytelling</h1>
-      <p class="hero__sub">How contemporary directors use negative space and architectural geometry to heighten the psychological isolation of their protagonists.</p>
-      <div class="hero__actions">
-        <a href="editorial.html" class="btn btn--primary">Read More</a>
-        <a href="features.html" class="btn btn--ghost-white">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Watch Next
-        </a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinema Vue — The Silent Frame</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">Cinema Vue</a>
+        <ul class="nav__links" role="list">
+          <li><a href="critiques.html" class="nav__link">Critiques</a></li>
+          <li><a href="directors.html" class="nav__link">Directors</a></li>
+        </ul>
+        <div class="nav__actions"></div>
       </div>
-    </div>
-  </section>
+    </nav>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="sec-hd">
-        <h2 class="sec-hd__title">Trending Now</h2>
-        <a href="critiques.html" class="sec-hd__link">View All Reviews &rarr;</a>
-      </div>
-      <div class="grid-3">
-
-        <article class="card"
-          data-modal
-          data-img="images/cinema10-800x450.jpg"
-          data-tag="Documentary"
-          data-title="Shadow Protocol: Records Shattered in Opening Weekend"
-          data-excerpt="The latest documentary from acclaimed director Mira Chen breaks attendance records and redefines what audiences expect from the genre. A masterwork of pacing and visual composition."
-          data-meta="Jun 8 · 6 min read"
-          data-href="critique.html">
-          <div class="card__thumb card__thumb--16-9">
-            <img src="images/cinema10-800x450.jpg" alt="Shadow Protocol">
-          </div>
-          <span class="label card__tag">Documentary</span>
-          <h3 class="card__title">Shadow Protocol: Records Shattered in Opening Weekend</h3>
-          <p class="card__excerpt">The latest documentary breaks attendance records and redefines what audiences expect from the genre.</p>
-          <div class="card__meta">
-            <span>Jun 8</span>
-            <span class="card__meta-dot"></span>
-            <span>6 min read</span>
-          </div>
-        </article>
-
-        <article class="card"
-          data-modal
-          data-img="images/cinema11-800x450.jpg"
-          data-tag="Film Festival"
-          data-title="Cannes Film Festival: The Top Contenders Revealed"
-          data-excerpt="This year's Palme d'Or race heats up as ten films from six continents vie for the highest honor in world cinema. We break down every title to watch."
-          data-meta="Jun 7 · 8 min read"
-          data-href="features.html">
-          <div class="card__thumb card__thumb--16-9">
-            <img src="images/cinema11-800x450.jpg" alt="Cannes">
-          </div>
-          <span class="label card__tag">Film Festival</span>
-          <h3 class="card__title">Cannes Film Festival: The Top Contenders Revealed</h3>
-          <p class="card__excerpt">This year's Palme d'Or race heats up as ten films from six continents vie for the highest honor.</p>
-          <div class="card__meta">
-            <span>Jun 7</span>
-            <span class="card__meta-dot"></span>
-            <span>8 min read</span>
-          </div>
-        </article>
-
-        <article class="card"
-          data-modal
-          data-img="images/cinema12-800x450.jpg"
-          data-tag="Opinion"
-          data-title="Why AI Is the New Go-to Assistant for Indie Directors"
-          data-excerpt="From scriptwriting to production planning, a generation of independent filmmakers is embracing artificial intelligence — not as a crutch but as a creative catalyst."
-          data-meta="Jun 6 · 5 min read"
-          data-href="features.html">
-          <div class="card__thumb card__thumb--16-9">
-            <img src="images/cinema12-800x450.jpg" alt="AI Cinema">
-          </div>
-          <span class="label card__tag">Opinion</span>
-          <h3 class="card__title">Why AI Is the New Go-to Assistant for Indie Directors</h3>
-          <p class="card__excerpt">A generation of independent filmmakers is embracing AI — not as a crutch but as a creative catalyst.</p>
-          <div class="card__meta">
-            <span>Jun 6</span>
-            <span class="card__meta-dot"></span>
-            <span>5 min read</span>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <section class="section">
-    <div class="wrap">
-      <div class="layout-ms">
-
-        <div>
-          <div class="news-label">
-            <div class="news-label__pipe"></div>
-            <span class="news-label__text">Latest Cinema News</span>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:24px;">
-
-            <article class="card card--h"
-              data-modal
-              data-img="images/cinema20-600x340.jpg"
-              data-tag="Industry"
-              data-title="The Return of IMAX: Why We Still Go to the Movies"
-              data-excerpt="Despite a decade of streaming dominance, IMAX box office figures are at an all-time high. We examine the irreplaceable ritual of communal cinema-going and what it means for the industry's future."
-              data-meta="Jun 9 · 7 min read"
-              data-href="news.html">
-              <div class="card__thumb">
-                <img src="images/cinema20-300x200.jpg" alt="IMAX">
-              </div>
-              <div class="card__body">
-                <span class="label card__tag">Industry</span>
-                <h3 class="card__title">The Return of IMAX: Why We Still Go to the Movies</h3>
-                <p class="card__excerpt">Despite a decade of streaming dominance, IMAX box office figures are at an all-time high.</p>
-                <div class="card__meta"><span>Jun 9</span><span class="card__meta-dot"></span><span>7 min read</span></div>
-              </div>
-            </article>
-
-            <article class="card card--h"
-              data-modal
-              data-img="images/cinema21-600x340.jpg"
-              data-tag="Sundance"
-              data-title="Sundance 2026: First Look at Independent Gems"
-              data-excerpt="Our correspondents report from Park City with early impressions of the films generating the most buzz — and the quiet masterpieces flying under the radar."
-              data-meta="Jun 8 · 9 min read"
-              data-href="news.html">
-              <div class="card__thumb">
-                <img src="images/cinema21-300x200.jpg" alt="Sundance">
-              </div>
-              <div class="card__body">
-                <span class="label card__tag">Sundance</span>
-                <h3 class="card__title">Sundance 2026: First Look at Independent Gems</h3>
-                <p class="card__excerpt">Early impressions of films generating the most buzz — and quiet masterpieces flying under the radar.</p>
-                <div class="card__meta"><span>Jun 8</span><span class="card__meta-dot"></span><span>9 min read</span></div>
-              </div>
-            </article>
-
-            <article class="card card--h"
-              data-modal
-              data-img="images/cinema22-600x340.jpg"
-              data-tag="Interview"
-              data-title="New Reborn: The Emergence of the Detective Thriller"
-              data-excerpt="A conversation with three directors redefining the detective genre for contemporary audiences, drawing on neo-noir roots while charting entirely new narrative territory."
-              data-meta="Jun 7 · 6 min read"
-              data-href="news.html">
-              <div class="card__thumb">
-                <img src="images/cinema22-300x200.jpg" alt="Detective Thriller">
-              </div>
-              <div class="card__body">
-                <span class="label card__tag">Interview</span>
-                <h3 class="card__title">New Reborn: The Emergence of the Detective Thriller</h3>
-                <p class="card__excerpt">Three directors redefining the detective genre for contemporary audiences and new narrative territory.</p>
-                <div class="card__meta"><span>Jun 7</span><span class="card__meta-dot"></span><span>6 min read</span></div>
-              </div>
-            </article>
-
-            <article class="card card--h"
-              data-modal
-              data-img="images/cinema23-600x340.jpg"
-              data-tag="Opinion"
-              data-title="Early Oscar Predictions: Who's Leading the Race?"
-              data-excerpt="Six months from the ceremony, award-season momentum is already building. We analyze the frontrunners in every major category and identify the dark horse to watch."
-              data-meta="Jun 6 · 10 min read"
-              data-href="news.html">
-              <div class="card__thumb">
-                <img src="images/cinema23-300x200.jpg" alt="Oscars">
-              </div>
-              <div class="card__body">
-                <span class="label card__tag">Opinion</span>
-                <h3 class="card__title">Early Oscar Predictions: Who's Leading the Race?</h3>
-                <p class="card__excerpt">Award-season momentum is already building. We analyze the frontrunners in every major category.</p>
-                <div class="card__meta"><span>Jun 6</span><span class="card__meta-dot"></span><span>10 min read</span></div>
-              </div>
-            </article>
-
+    <main id="app-content">
+      <section class="hero">
+        <img class="hero__bg" src="images/cinema01-1440x560.jpg" alt="" />
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+          <p class="hero__eyebrow">Featured Story</p>
+          <h1 class="hero__title">
+            The Architecture of Silence: A New Wave of Storytelling
+          </h1>
+          <p class="hero__sub">
+            How contemporary directors use negative space and architectural
+            geometry to heighten the psychological isolation of their
+            protagonists.
+          </p>
+          <div class="hero__actions">
+            <a
+              href="editorial.html?article=hero_silence"
+              class="btn btn--primary"
+              >Read More</a
+            >
+            <a
+              href="https://www.youtube.com/watch?v=WTg5uxuv_c0"
+              target="_blank"
+              rel="noopener"
+              class="btn btn--ghost-white"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              Watch Next
+            </a>
           </div>
         </div>
+      </section>
 
-        <aside>
-          <div class="sidebar-title">Top 5 This Week</div>
-          <ol class="top5-list">
-            <li class="top5-item">
-              <span class="top5-num">01</span>
-              <div class="top5-body">
-                <p class="top5-tag">Critique</p>
-                <p class="top5-title">Anatomy of a Fall: The Silent Architecture of Suspense</p>
-              </div>
-            </li>
-            <li class="top5-item">
-              <span class="top5-num">02</span>
-              <div class="top5-body">
-                <p class="top5-tag">Feature</p>
-                <p class="top5-title">Celine Sciamma's Visionary Use of Natural Light</p>
-              </div>
-            </li>
-            <li class="top5-item">
-              <span class="top5-num">03</span>
-              <div class="top5-body">
-                <p class="top5-tag">Opinion</p>
-                <p class="top5-title">AI and the Future of Background Performance</p>
-              </div>
-            </li>
-            <li class="top5-item">
-              <span class="top5-num">04</span>
-              <div class="top5-body">
-                <p class="top5-tag">Archive</p>
-                <p class="top5-title">Forgotten Noir: 1940's Darkest Masterpieces</p>
-              </div>
-            </li>
-            <li class="top5-item">
-              <span class="top5-num">05</span>
-              <div class="top5-body">
-                <p class="top5-tag">Interview</p>
-                <p class="top5-title">Wong Kar-wai on Time, Memory, and the Unfinished Film</p>
-              </div>
-            </li>
-          </ol>
-
-          <div class="poll" style="margin-top:32px; padding-top:24px; border-top:1px solid var(--outline-var);">
-            <div class="sidebar-title" style="border-bottom:none;padding-bottom:0;margin-bottom:14px;">Monthly Reader Poll</div>
-            <p class="poll__q">Which 2026 release deserves the Palme d'Or most?</p>
-            <div class="poll__option"><div class="poll__radio"></div>Echoes of a Silent Spring</div>
-            <div class="poll__option"><div class="poll__radio"></div>The Last Projector</div>
-            <div class="poll__option"><div class="poll__radio"></div>Midnight in Berlin</div>
-            <div class="poll__option"><div class="poll__radio"></div>Fragments of Light</div>
-            <button class="btn btn--outline btn--sm poll__btn" style="margin-top:14px;">Submit Vote</button>
+      <section class="section">
+        <div class="wrap">
+          <div class="sec-hd">
+            <h2 class="sec-hd__title">Trending Now</h2>
+            <a href="critiques.html" class="sec-hd__link"
+              >View All Reviews &rarr;</a
+            >
           </div>
+          <div class="grid-3">
+            <article
+              class="card"
+              data-modal
+              data-img="images/cinema10-800x450.jpg"
+              data-tag="Documentary"
+              data-title="Shadow Protocol: Records Shattered in Opening Weekend"
+              data-excerpt="The latest documentary from acclaimed director Mira Chen breaks attendance records and redefines what audiences expect from the genre."
+              data-meta="Jun 8 · 6 min read"
+              data-article="shadow_protocol"
+            >
+              <div class="card__thumb card__thumb--16-9">
+                <img src="images/cinema10-800x450.jpg" alt="Shadow Protocol" />
+              </div>
+              <span class="label card__tag">Documentary</span>
+              <h3 class="card__title">
+                Shadow Protocol: Records Shattered in Opening Weekend
+              </h3>
+              <p class="card__excerpt">
+                The latest documentary breaks attendance records and redefines
+                what audiences expect from the genre.
+              </p>
+              <div class="card__meta">
+                <span>Jun 8</span>
+                <span class="card__meta-dot"></span>
+                <span>6 min read</span>
+              </div>
+            </article>
 
-        </aside>
+            <article
+              class="card"
+              data-modal
+              data-img="images/cinema11-800x450.jpg"
+              data-tag="Film Festival"
+              data-title="Cannes Film Festival: The Top Contenders Revealed"
+              data-excerpt="This year's Palme d'Or race heats up as ten films from six continents vie for the highest honor in world cinema."
+              data-meta="Jun 7 · 8 min read"
+              data-article="cannes_2026"
+            >
+              <div class="card__thumb card__thumb--16-9">
+                <img src="images/cinema11-800x450.jpg" alt="Cannes" />
+              </div>
+              <span class="label card__tag">Film Festival</span>
+              <h3 class="card__title">
+                Cannes Film Festival: The Top Contenders Revealed
+              </h3>
+              <p class="card__excerpt">
+                This year's Palme d'Or race heats up as ten films from six
+                continents vie for the highest honor.
+              </p>
+              <div class="card__meta">
+                <span>Jun 7</span>
+                <span class="card__meta-dot"></span>
+                <span>8 min read</span>
+              </div>
+            </article>
+
+            <article
+              class="card"
+              data-modal
+              data-img="images/cinema12-800x450.jpg"
+              data-tag="Opinion"
+              data-title="Why AI Is the New Go-to Assistant for Indie Directors"
+              data-excerpt="From scriptwriting to production planning, a generation of independent filmmakers is embracing artificial intelligence."
+              data-meta="Jun 6 · 5 min read"
+              data-article="ai_directors"
+            >
+              <div class="card__thumb card__thumb--16-9">
+                <img src="images/cinema12-800x450.jpg" alt="AI Cinema" />
+              </div>
+              <span class="label card__tag">Opinion</span>
+              <h3 class="card__title">
+                Why AI Is the New Go-to Assistant for Indie Directors
+              </h3>
+              <p class="card__excerpt">
+                A generation of independent filmmakers is embracing AI — not as
+                a crutch but as a creative catalyst.
+              </p>
+              <div class="card__meta">
+                <span>Jun 6</span>
+                <span class="card__meta-dot"></span>
+                <span>5 min read</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <section class="section">
+        <div class="wrap">
+          <div class="layout-ms">
+            <div>
+              <div class="news-label">
+                <div class="news-label__pipe"></div>
+                <span class="news-label__text">Latest Cinema News</span>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 24px">
+                <article
+                  class="card card--h"
+                  data-modal
+                  data-img="images/cinema20-600x340.jpg"
+                  data-tag="Industry"
+                  data-title="The Return of IMAX: Why We Still Go to the Movies"
+                  data-excerpt="Despite a decade of streaming dominance, IMAX box office figures are at an all-time high."
+                  data-meta="Jun 9 · 7 min read"
+                  data-article="imax_return"
+                  data-href="editorial.html?article=imax_return"
+                >
+                  <div class="card__thumb">
+                    <img src="images/cinema20-300x200.jpg" alt="IMAX" />
+                  </div>
+                  <div class="card__body">
+                    <span class="label card__tag">Industry</span>
+                    <h3 class="card__title">
+                      The Return of IMAX: Why We Still Go to the Movies
+                    </h3>
+                    <p class="card__excerpt">
+                      Despite a decade of streaming dominance, IMAX box office
+                      figures are at an all-time high.
+                    </p>
+                    <div class="card__meta">
+                      <span>Jun 9</span><span class="card__meta-dot"></span
+                      ><span>7 min read</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article
+                  class="card card--h"
+                  data-modal
+                  data-img="images/cinema21-600x340.jpg"
+                  data-tag="Sundance"
+                  data-title="Sundance 2026: First Look at Independent Gems"
+                  data-excerpt="Our correspondents report from Park City with early impressions of the films generating the most buzz."
+                  data-meta="Jun 8 · 9 min read"
+                  data-article="sundance_2026"
+                  data-href="editorial.html?article=sundance_2026"
+                >
+                  <div class="card__thumb">
+                    <img src="images/cinema21-300x200.jpg" alt="Sundance" />
+                  </div>
+                  <div class="card__body">
+                    <span class="label card__tag">Sundance</span>
+                    <h3 class="card__title">
+                      Sundance 2026: First Look at Independent Gems
+                    </h3>
+                    <p class="card__excerpt">
+                      Early impressions of films generating the most buzz — and
+                      quiet masterpieces flying under the radar.
+                    </p>
+                    <div class="card__meta">
+                      <span>Jun 8</span><span class="card__meta-dot"></span
+                      ><span>9 min read</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article
+                  class="card card--h"
+                  data-modal
+                  data-img="images/cinema22-600x340.jpg"
+                  data-tag="Interview"
+                  data-title="New Reborn: The Emergence of the Detective Thriller"
+                  data-excerpt="A conversation with three directors redefining the detective genre for contemporary audiences."
+                  data-meta="Jun 7 · 6 min read"
+                  data-article="detective_thriller"
+                  data-href="editorial.html?article=detective_thriller"
+                >
+                  <div class="card__thumb">
+                    <img
+                      src="images/cinema22-300x200.jpg"
+                      alt="Detective Thriller"
+                    />
+                  </div>
+                  <div class="card__body">
+                    <span class="label card__tag">Interview</span>
+                    <h3 class="card__title">
+                      New Reborn: The Emergence of the Detective Thriller
+                    </h3>
+                    <p class="card__excerpt">
+                      Three directors redefining the detective genre for
+                      contemporary audiences and new narrative territory.
+                    </p>
+                    <div class="card__meta">
+                      <span>Jun 7</span><span class="card__meta-dot"></span
+                      ><span>6 min read</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <aside>
+              <div class="sidebar-title">Top 5 This Week</div>
+              <ol class="top5-list">
+                <li class="top5-item">
+                  <span class="top5-num">01</span>
+                  <div class="top5-body">
+                    <p class="top5-tag">Critique</p>
+                    <p class="top5-title">
+                      Anatomy of a Fall: The Silent Architecture of Suspense
+                    </p>
+                  </div>
+                </li>
+                <li class="top5-item">
+                  <span class="top5-num">02</span>
+                  <div class="top5-body">
+                    <p class="top5-tag">Feature</p>
+                    <p class="top5-title">
+                      Celine Sciamma's Visionary Use of Natural Light
+                    </p>
+                  </div>
+                </li>
+                <li class="top5-item">
+                  <span class="top5-num">03</span>
+                  <div class="top5-body">
+                    <p class="top5-tag">Opinion</p>
+                    <p class="top5-title">
+                      AI and the Future of Background Performance
+                    </p>
+                  </div>
+                </li>
+                <li class="top5-item">
+                  <span class="top5-num">04</span>
+                  <div class="top5-body">
+                    <p class="top5-tag">Archive</p>
+                    <p class="top5-title">
+                      Forgotten Noir: 1940's Darkest Masterpieces
+                    </p>
+                  </div>
+                </li>
+                <li class="top5-item">
+                  <span class="top5-num">05</span>
+                  <div class="top5-body">
+                    <p class="top5-tag">Interview</p>
+                    <p class="top5-title">
+                      Wong Kar-wai on Time, Memory, and the Unfinished Film
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--dark">
+        <div class="wrap">
+          <div class="sec-hd">
+            <h2 class="sec-hd__title sec-hd__title--white">
+              Editor's Picks: Form &amp; Function
+            </h2>
+            <a href="features.html" class="sec-hd__link sec-hd__link--white"
+              >View All &rarr;</a
+            >
+          </div>
+          <div class="grid-3">
+            <a
+              href="editorial.html?article=alchemy_light"
+              class="ov-card ov-card--16-9"
+            >
+              <img src="images/cinema30-800x450.jpg" alt="Alchemy of Light" />
+              <div class="ov-card__layer"></div>
+              <div class="ov-card__body">
+                <span class="tag tag--dark ov-card__tag">Cinematography</span>
+                <h3 class="ov-card__title">
+                  The Alchemy of Light: Mastering Cinematography
+                </h3>
+                <p class="ov-card__meta">Brian de Palma · 12 min read</p>
+              </div>
+            </a>
+
+            <a
+              href="editorial.html?article=captivating_patients"
+              class="ov-card ov-card--16-9"
+            >
+              <img src="images/cinema31-800x450.jpg" alt="Patients Zero" />
+              <div class="ov-card__layer"></div>
+              <div class="ov-card__body">
+                <span class="tag tag--dark ov-card__tag">Drama</span>
+                <h3 class="ov-card__title">
+                  Captivating Patients: The Struggle to Make Classic Cinema
+                  Tells
+                </h3>
+                <p class="ov-card__meta">Elena Vasquez · 8 min read</p>
+              </div>
+            </a>
+
+            <a
+              href="editorial.html?article=precision_balance"
+              class="ov-card ov-card--16-9"
+            >
+              <img src="images/cinema32-800x450.jpg" alt="Sound Design" />
+              <div class="ov-card__layer"></div>
+              <div class="ov-card__body">
+                <span class="tag tag--dark ov-card__tag">Sound</span>
+                <h3 class="ov-card__title">
+                  Precision Balance: The New Era in Sound Design
+                </h3>
+                <p class="ov-card__meta">Marcus Webb · 7 min read</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__logo">Cinema Vue</span>
+          <span class="footer__copy"
+            >&copy; 2026 Cinema Vue. The Silent Frame.</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <div id="modal-bg" class="modal-bg" role="dialog" aria-modal="true">
+      <div class="modal" style="position: relative">
+        <button class="modal__close" aria-label="Close">&times;</button>
+        <img
+          class="modal__img"
+          src=""
+          alt=""
+          style="
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            object-position: center 15%;
+          "
+        />
+        <div class="modal__body">
+          <span class="tag modal__tag"></span>
+          <h2 class="modal__title"></h2>
+          <p class="modal__excerpt"></p>
+          <p class="modal__meta"></p>
+        </div>
+        <div class="modal__foot">
+          <a id="modal-dynamic-link" href="#" class="btn btn--primary"
+            >Read Full Article</a
+          >
+          <button
+            class="btn btn--outline"
+            onclick="
+              document.getElementById('modal-bg').classList.remove('is-open');
+              document.body.style.overflow = '';
+            "
+          >
+            Close
+          </button>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section class="section section--dark">
-    <div class="wrap">
-      <div class="sec-hd">
-        <h2 class="sec-hd__title sec-hd__title--white">Editor's Picks: Form &amp; Function</h2>
-        <a href="features.html" class="sec-hd__link sec-hd__link--white">View All &rarr;</a>
-      </div>
-      <div class="grid-3">
-
-        <a href="editorial.html" class="ov-card ov-card--16-9">
-          <img src="images/cinema30-800x450.jpg" alt="Alchemy of Light">
-          <div class="ov-card__layer"></div>
-          <div class="ov-card__body">
-            <span class="tag tag--dark ov-card__tag">Cinematography</span>
-            <h3 class="ov-card__title">The Alchemy of Light: Mastering Cinematography</h3>
-            <p class="ov-card__meta">Brian de Palma · 12 min read</p>
-          </div>
-        </a>
-
-        <a href="editorial.html" class="ov-card ov-card--16-9">
-          <img src="images/cinema31-800x450.jpg" alt="Patients Zero">
-          <div class="ov-card__layer"></div>
-          <div class="ov-card__body">
-            <span class="tag tag--dark ov-card__tag">Drama</span>
-            <h3 class="ov-card__title">Captivating Patients: The Struggle to Make Classic Cinema Tells</h3>
-            <p class="ov-card__meta">Elena Vasquez · 8 min read</p>
-          </div>
-        </a>
-
-        <a href="editorial.html" class="ov-card ov-card--16-9">
-          <img src="images/cinema32-800x450.jpg" alt="Sound Design">
-          <div class="ov-card__layer"></div>
-          <div class="ov-card__body">
-            <span class="tag tag--dark ov-card__tag">Sound</span>
-            <h3 class="ov-card__title">Precision Balance: The New Era in Sound Design</h3>
-            <p class="ov-card__meta">Marcus Webb · 7 min read</p>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="newsletter">
-    <p class="label label--white newsletter__eyebrow">The Inner Circle</p>
-    <h2 class="newsletter__title">Weekly Perspectives.</h2>
-    <p class="newsletter__sub">Join 50,000+ subscribers who receive our most controversial critiques and industry analysis every Tuesday morning.</p>
-    <form class="newsletter__form" onsubmit="return false;">
-      <input class="newsletter__input" type="email" placeholder="Email Address">
-      <button class="newsletter__submit" type="submit">Subscribe</button>
-    </form>
-  </div>
-
-</main>
-<footer class="footer">
-  <div class="footer__inner">
-    <div class="footer__brand">
-      <span class="footer__logo">Cinema Vue</span>
-      <span class="footer__copy">&copy; 2026 Cinema Vue. The Silent Frame.</span>
-    </div>
-    <nav class="footer__links" aria-label="Footer navigation">
-      <a href="#" class="footer__link">Privacy Policy</a>
-      <a href="#" class="footer__link">Terms of Service</a>
-      <a href="#" class="footer__link">Contact</a>
-      <a href="#" class="footer__link">Newsletter</a>
-    </nav>
-  </div>
-</footer>
-
-<div id="modal-bg" class="modal-bg" role="dialog" aria-modal="true">
-  <div class="modal" style="position:relative;">
-    <button class="modal__close" aria-label="Close">&times;</button>
-    <img class="modal__img" src="" alt="">
-    <div class="modal__body">
-      <span class="tag modal__tag"></span>
-      <h2 class="modal__title"></h2>
-      <p class="modal__excerpt"></p>
-      <p class="modal__meta"></p>
-    </div>
-    <div class="modal__foot">
-      <a href="#" class="btn btn--primary modal__read-btn">Read Full Article</a>
-      <button class="btn btn--outline" onclick="document.getElementById('modal-bg').classList.remove('is-open');document.body.style.overflow='';">Close</button>
-    </div>
-  </div>
-</div>
-
-<script src="js/main.js"></script>
-</body>
+    <script src="js/makaleler.js"></script>
+    <script src="js/filmler.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>

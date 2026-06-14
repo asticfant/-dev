@@ -3,49 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Geometry of Silence — Cinema Vue</title>
+  <title>Critique — Cinema Vue</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<div id="search-overlay" class="search-overlay">
-  <button class="search-overlay__close">&times;</button>
-  <div class="search-overlay__inner">
-    <input class="search-overlay__input" type="text" placeholder="Search films, directors, reviews…" autocomplete="off">
-    <p class="search-overlay__hint">Press Enter to search &nbsp;·&nbsp; Esc to close</p>
-  </div>
-</div>
 
 <nav class="nav">
   <div class="nav__inner">
     <a href="index.html" class="nav__logo">Cinema Vue</a>
     <ul class="nav__links">
       <li><a href="critiques.html" class="nav__link">Critiques</a></li>
-      <li><a href="features.html" class="nav__link">Features</a></li>
       <li><a href="directors.html" class="nav__link">Directors</a></li>
-      <li><a href="archives.html" class="nav__link">Archives</a></li>
     </ul>
     <div class="nav__actions">
-      <button class="nav__icon" data-search-open aria-label="Search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
-      <button class="nav__icon" aria-label="Account">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </button>
-      <button class="nav__hamburger" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
-  </div>
-  <div class="nav__mobile">
-    <a href="critiques.html" class="nav__link">Critiques</a>
-    <a href="features.html" class="nav__link">Features</a>
-    <a href="directors.html" class="nav__link">Directors</a>
-    <a href="archives.html" class="nav__link">Archives</a>
   </div>
 </nav>
 
-<!-- Critique Hero -->
+<main id="app-content">
+
 <div class="wrap">
   <div class="critique-hero">
     <div>
@@ -53,15 +29,15 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         Back to Critiques
       </a>
-      <span class="tag">Drama &middot; 2026</span>
-      <h1 class="critique-hero__title">The Geometry of Silence</h1>
-      <p class="critique-hero__sub">An exploration of how contemporary directors use negative space and architectural geometry to heighten the psychological isolation of their protagonists in modern noir cinema.</p>
+      <span id="dyn-tag" class="tag">Drama &middot; 2026</span>
+      <h1 id="dyn-title" class="critique-hero__title">Loading...</h1>
+      <p id="dyn-sub" class="critique-hero__sub">Loading...</p>
       <div class="critique-hero__meta">
-        <span>Jun 9, 2026</span>
+        <span id="dyn-date">Jun 9, 2026</span>
         <span class="card__meta-dot"></span>
-        <span>12 min read</span>
+        <span id="dyn-readtime">12 min read</span>
         <span class="card__meta-dot"></span>
-        <span>Director: Sofia Navarro</span>
+        <span id="dyn-director">Director: —</span>
       </div>
       <div class="critique-hero__author">
         <img class="author-avatar" src="images/avatar1-64x64.jpg" alt="Elaine Chen">
@@ -72,169 +48,63 @@
       </div>
     </div>
 
-    <!-- Score Panel -->
     <aside class="score-panel">
-      <img class="score-panel__film-thumb" src="images/filmposter1-300x450.jpg" alt="The Geometry of Silence poster">
-      <p class="score-panel__film-title">The Geometry of Silence</p>
-      <p class="score-panel__film-year">2026 &middot; 118 min &middot; Drama</p>
+      <img id="dyn-poster" class="score-panel__film-thumb" src="images/filmposter1-300x450.jpg" alt="Film poster">
+      <p id="dyn-film-title" class="score-panel__film-title">Loading...</p>
+      <p id="dyn-film-meta" class="score-panel__film-year">—</p>
       <hr class="score-panel__divider">
       <div class="score-row">
         <span class="score-row__label">Narrative</span>
-        <span class="score-row__num">10<span style="font-size:14px;font-weight:400;color:var(--outline)">/10</span></span>
+        <span class="score-row__num" id="dyn-score-narrative">—<span style="font-size:14px;font-weight:400;color:var(--outline)">/10</span></span>
       </div>
       <div class="score-row">
         <span class="score-row__label">Cinematography</span>
-        <span class="score-row__num">8.5<span style="font-size:14px;font-weight:400;color:var(--outline)">/10</span></span>
+        <span class="score-row__num" id="dyn-score-cine">—<span style="font-size:14px;font-weight:400;color:var(--outline)">/10</span></span>
       </div>
       <div class="score-row">
         <span class="score-row__label">Performance</span>
-        <span class="score-row__num">9.0<span style="font-size:14px;font-weight:400;color:var(--outline)">/10</span></span>
+        <span class="score-row__num" id="dyn-score-perf">—<span style="font-size:14px;font-weight:400;color:var(--outline)">/10</span></span>
       </div>
       <hr class="score-panel__divider">
       <div class="score-overall">
-        <div class="score-overall__num">9.4</div>
+        <div class="score-overall__num" id="dyn-score-overall">—</div>
         <div class="score-overall__label">Overall Score</div>
       </div>
-      <a href="#" class="btn btn--primary" style="width:100%;justify-content:center;margin-top:20px;">Read Full Critique</a>
     </aside>
   </div>
 </div>
 
-<!-- Full-width film still -->
 <div style="width:100%;height:420px;overflow:hidden;margin-bottom:0;">
-  <img src="images/filmstill1-1440x420.jpg" alt="Film still" style="width:100%;height:100%;object-fit:cover;">
+  <img id="dyn-still" src="images/filmstill1-1440x420.jpg" alt="Film still" style="width:100%;height:100%;object-fit:cover;">
 </div>
 
-<!-- Article Body -->
 <div class="wrap">
   <div class="article">
 
-    <div class="article__body">
-
-      <p>The evolution of the urban frame has reached a point of absolute stillness. In the works of David Fincher and Denis Villeneuve, architecture is no longer merely a backdrop; it is an active participant in the narrative arc. It is a cage constructed of glass and steel, reflecting the fragmented identities of characters who have forgotten how to exist outside of their professional roles.</p>
-
-      <p>Consider the wide shots of the cityscape in Villeneuve's Los Angeles. There is a weight to the fog, a physical presence to the smog that chokes the horizon. The camera remains fixed, indifferent to the movement of the vehicle below. This lack of dynamic motion creates a psychological tension: the viewer feels the crushing scale of the environment compared to the individual caught within it.</p>
-
-      <div class="analysis-grid">
-        <div class="analysis-block">
-          <p class="analysis-block__label">Narrative Craft</p>
-          <p class="analysis-block__text">The film operates on multiple temporal registers simultaneously. Past and present collapse into a single, unresolvable moment of grief that the protagonist cannot escape. The screenplay trusts its audience completely.</p>
-        </div>
-        <div class="analysis-block">
-          <p class="analysis-block__label">Visual Palette</p>
-          <p class="analysis-block__text">Cinematographer Luc Besson Jr. deploys a cool, desaturated palette punctuated by rare, precise bursts of warm amber — always tied to memory, always just out of reach.</p>
-        </div>
-      </div>
-
-      <h2>The Architecture of Silence</h2>
-
-      <p>This aesthetic choice mirrors the shift in narrative focus from the "protagonist" to the "antagonist." The protagonist's struggle is no longer against a physical antagonist, but against an existential void that the architecture perfectly exemplifies. Every clean line and right angle serves to emphasize the messy, organic fragility of the human form caught within its bounds.</p>
-
-      <blockquote>
-        <p>"The frame doesn't just hold the subject; it consumes it. In the modern noir, space is the ultimate predator."</p>
-        <cite>— Cinema Vue, Volume XIV</cite>
-      </blockquote>
-
-      <p>As we delve deeper into the digital age, the "Silent Frame" becomes even more poignant. It is a rejection of the hyper-kinetic editing of blockbuster cinema, opting instead for a contemplative, almost liturgical pacing. It asks the audience not to watch, but to observe — to find meaning in the shadows and the silences that define our modern experience.</p>
-
-      <img src="images/filmstill2-800x400.jpg" alt="Scene still from The Geometry of Silence">
-      <p class="img-caption">A representative shot from the film's third act. Note the deliberate negative space at frame right.</p>
-
-      <h2>Performance as Architecture</h2>
-
-      <p>The lead performance from Isabelle Adjani is a study in controlled restraint. She moves through these architectural spaces not as a person but as a formal element — a vertical line in a horizontal world. Every gesture is calibrated, every glance weighted with the accumulated history of a life half-lived in public, half-buried in private ceremony.</p>
-
-      <p>Her scene in the empty concert hall — running approximately twelve unbroken minutes — will be studied in film schools for decades. It is, without exaggeration, one of the finest pieces of screen acting committed to celluloid in the twenty-first century.</p>
-
-      <h2>Verdict</h2>
-
-      <p>Navarro's film is a paradigm shift in visual storytelling. It demands patience, rewards attention, and lingers in the mind long after the credits roll. In an age of disposable content, "The Geometry of Silence" is a film of permanent, undeniable consequence.</p>
-
+    <div id="dyn-content" class="article__body">
+      <p>Loading article content...</p>
     </div>
 
-    <!-- Article Sidebar -->
     <aside class="article__sidebar">
       <div class="article__sidebar-block">
         <p class="article__sidebar-label">Director</p>
-        <p class="article__sidebar-value">Sofia Navarro</p>
+        <p class="article__sidebar-value" id="dyn-side-director">—</p>
       </div>
       <div class="article__sidebar-block">
         <p class="article__sidebar-label">Year</p>
-        <p class="article__sidebar-value">2026</p>
-      </div>
-      <div class="article__sidebar-block">
-        <p class="article__sidebar-label">Runtime</p>
-        <p class="article__sidebar-value">118 min</p>
-      </div>
-      <div class="article__sidebar-block">
-        <p class="article__sidebar-label">Country</p>
-        <p class="article__sidebar-value">France / Italy</p>
+        <p class="article__sidebar-value" id="dyn-side-year">—</p>
       </div>
       <div class="article__sidebar-block">
         <p class="article__sidebar-label">Genre</p>
-        <p class="article__sidebar-value">Drama, Psychological Noir</p>
+        <p class="article__sidebar-value" id="dyn-side-genre">—</p>
       </div>
       <hr style="border:none;border-top:1px solid var(--outline-var);margin:20px 0;">
-      <div class="article__sidebar-block">
-        <p class="article__sidebar-label">Tags</p>
-        <div class="article__tags">
-          <span class="tag">#Noir</span>
-          <span class="tag">#Space</span>
-          <span class="tag">#Architecture</span>
-          <span class="tag">#Drama</span>
-          <span class="tag">#Isolation</span>
-        </div>
-      </div>
     </aside>
 
   </div>
 </div>
 
-<!-- More Critiques -->
-<section class="section--sm">
-  <div class="wrap">
-    <div class="sec-hd">
-      <h2 class="sec-hd__title">Recent Critiques</h2>
-      <a href="critiques.html" class="sec-hd__link">Browse All &rarr;</a>
-    </div>
-    <div class="grid-3">
-      <article class="card">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit10-800x450.jpg" alt="Fragmented Realities">
-        </div>
-        <span class="label card__tag">Drama</span>
-        <h3 class="card__title">Fragmented Realities</h3>
-        <div class="card__meta"><span>Jun 9</span><span class="card__meta-dot"></span><span style="font-weight:700;color:var(--on-surface);">9.2</span></div>
-      </article>
-      <article class="card">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit11-800x450.jpg" alt="The Last Reel">
-        </div>
-        <span class="label card__tag">Thriller</span>
-        <h3 class="card__title">The Last Reel</h3>
-        <div class="card__meta"><span>Jun 8</span><span class="card__meta-dot"></span><span style="font-weight:700;color:var(--on-surface);">8.5</span></div>
-      </article>
-      <article class="card">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit12-800x450.jpg" alt="Structures of Grief">
-        </div>
-        <span class="label card__tag">Drama</span>
-        <h3 class="card__title">Structures of Grief</h3>
-        <div class="card__meta"><span>Jun 7</span><span class="card__meta-dot"></span><span style="font-weight:700;color:var(--on-surface);">9.0</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<div class="newsletter">
-  <p class="label label--white newsletter__eyebrow">The Silent Frame</p>
-  <h2 class="newsletter__title">Weekly Perspectives.</h2>
-  <p class="newsletter__sub">Curated critiques and industry analysis every Tuesday morning.</p>
-  <form class="newsletter__form" onsubmit="return false;">
-    <input class="newsletter__input" type="email" placeholder="Email Address">
-    <button class="newsletter__submit">Subscribe</button>
-  </form>
-</div>
+</main>
 
 <footer class="footer">
   <div class="footer__inner">
@@ -242,15 +112,29 @@
       <span class="footer__logo">Cinema Vue</span>
       <span class="footer__copy">&copy; 2026 Cinema Vue. The Silent Frame.</span>
     </div>
-    <nav class="footer__links">
-      <a href="#" class="footer__link">Privacy Policy</a>
-      <a href="#" class="footer__link">Terms of Service</a>
-      <a href="#" class="footer__link">Contact</a>
-      <a href="#" class="footer__link">Newsletter</a>
-    </nav>
   </div>
 </footer>
 
+<div id="modal-bg" class="modal-bg">
+  <div class="modal" style="position:relative;">
+    <button class="modal__close" aria-label="Close">&times;</button>
+    <img class="modal__img" src="" alt="" style="width: 100%; height: 300px; object-fit: cover; object-position: center 15%;">
+    <div class="modal__body">
+      <span class="tag modal__tag"></span>
+      <h2 class="modal__title"></h2>
+      <p class="modal__excerpt"></p>
+      <p class="modal__meta"></p>
+    </div>
+    <div class="modal__foot">
+      <a id="modal-dynamic-link" href="#" class="btn btn--primary">Read Full Article</a>
+      <button class="btn btn--outline" onclick="document.getElementById('modal-bg').classList.remove('is-open');document.body.style.overflow='';">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/filmler.js"></script>
+<script src="js/makaleler.js"></script>
+<script src="js/render.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

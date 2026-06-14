@@ -1,339 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Critiques — Cinema Vue</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-<div id="search-overlay" class="search-overlay">
-  <button class="search-overlay__close" aria-label="Close">&times;</button>
-  <div class="search-overlay__inner">
-    <input class="search-overlay__input" type="text" placeholder="Search films, directors, reviews…" autocomplete="off">
-    <p class="search-overlay__hint">Press Enter to search &nbsp;·&nbsp; Esc to close</p>
-  </div>
-</div>
-
-<nav class="nav">
-  <div class="nav__inner">
-    <a href="index.html" class="nav__logo">Cinema Vue</a>
-    <ul class="nav__links">
-      <li><a href="critiques.html" class="nav__link">Critiques</a></li>
-      <li><a href="features.html" class="nav__link">Features</a></li>
-      <li><a href="directors.html" class="nav__link">Directors</a></li>
-      <li><a href="archives.html" class="nav__link">Archives</a></li>
-    </ul>
-    <div class="nav__actions">
-      <button class="nav__icon" data-search-open aria-label="Search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
-      <button class="nav__icon" aria-label="Account">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </button>
-      <button class="nav__hamburger" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-  <div class="nav__mobile">
-    <a href="critiques.html" class="nav__link">Critiques</a>
-    <a href="features.html" class="nav__link">Features</a>
-    <a href="directors.html" class="nav__link">Directors</a>
-    <a href="archives.html" class="nav__link">Archives</a>
-  </div>
-</nav>
-
-<!-- Page Hero -->
-<div class="wrap">
-  <div class="page-hero">
-    <p class="page-hero__eyebrow">Cinema Vue</p>
-    <h1 class="page-hero__title">Critiques</h1>
-    <p class="page-hero__sub">Rigorous analysis of cinema's most significant releases — past and present. Every frame considered, every performance examined.</p>
-  </div>
-</div>
-
-<!-- Filter Tabs -->
-<div class="wrap" style="padding-top:32px;">
-  <div class="filter-tabs" data-group="critique-cards">
-    <button class="filter-tab is-active" data-filter="all">All</button>
-    <button class="filter-tab" data-filter="drama">Drama</button>
-    <button class="filter-tab" data-filter="documentary">Documentary</button>
-    <button class="filter-tab" data-filter="thriller">Thriller</button>
-    <button class="filter-tab" data-filter="foreign">Foreign Language</button>
-    <button class="filter-tab" data-filter="animation">Animation</button>
-  </div>
-</div>
-
-<!-- Featured Critique -->
-<section class="section--sm">
-  <div class="wrap">
-    <a href="critique.html" class="hero-editorial" style="aspect-ratio:21/8;">
-      <img src="images/crit01-1200x500.jpg" alt="The Geometry of Silence">
-      <div class="hero-editorial__overlay"></div>
-      <div class="hero-editorial__body">
-        <span class="tag tag--dark">Drama · Featured Review</span>
-        <h2 class="hero-editorial__title">The Geometry of Silence: Framing the Void in Modern Noir</h2>
-        <p class="hero-editorial__sub">An exploration of how contemporary directors use negative space and architectural geometry to heighten psychological isolation.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Critiques — Cinema Vue</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">Cinema Vue</a>
+        <ul class="nav__links">
+          <li>
+            <a href="critiques.html" class="nav__link is-active">Critiques</a>
+          </li>
+          <li><a href="directors.html" class="nav__link">Directors</a></li>
+        </ul>
+        <div class="nav__actions">
+          </div>
       </div>
-    </a>
-  </div>
-</section>
-
-<!-- Critiques Grid -->
-<section class="section--sm">
-  <div class="wrap">
-    <div class="grid-3" id="critique-grid">
-
-      <article class="card" data-group="critique-cards" data-category="drama"
-        data-modal
-        data-img="images/crit10-800x450.jpg"
-        data-tag="Drama"
-        data-title="Fragmented Realities"
-        data-excerpt="An unblinking look at the digital landscape, this debut feature is a recklessly assured exploration of identity, perception, and the stories we tell ourselves to survive."
-        data-meta="Jun 9 · 8 min read · Score: 9.2"
-        data-href="critique.html">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit10-800x450.jpg" alt="Fragmented Realities">
-        </div>
-        <span class="label card__tag">Drama</span>
-        <h3 class="card__title">Fragmented Realities</h3>
-        <p class="card__excerpt">A recklessly assured exploration of identity, perception, and the stories we tell ourselves to survive.</p>
-        <div class="card__meta">
-          <span>Jun 9</span><span class="card__meta-dot"></span><span>8 min</span>
-          <span class="card__meta-dot"></span>
-          <span style="font-weight:700;color:var(--on-surface);">9.2</span>
-        </div>
-      </article>
-
-      <article class="card" data-group="critique-cards" data-category="thriller"
-        data-modal
-        data-img="images/crit11-800x450.jpg"
-        data-tag="Thriller"
-        data-title="The Last Reel"
-        data-excerpt="A subtle entry in the post-truth cinema of independent filmmakers — lean and quietly devastating in its accumulation of pressure and silence."
-        data-meta="Jun 8 · 6 min read · Score: 8.5"
-        data-href="critique.html">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit11-800x450.jpg" alt="The Last Reel">
-        </div>
-        <span class="label card__tag">Thriller</span>
-        <h3 class="card__title">The Last Reel</h3>
-        <p class="card__excerpt">Lean and quietly devastating in its accumulation of pressure and silence.</p>
-        <div class="card__meta">
-          <span>Jun 8</span><span class="card__meta-dot"></span><span>6 min</span>
-          <span class="card__meta-dot"></span>
-          <span style="font-weight:700;color:var(--on-surface);">8.5</span>
-        </div>
-      </article>
-
-      <article class="card" data-group="critique-cards" data-category="drama"
-        data-modal
-        data-img="images/crit12-800x450.jpg"
-        data-tag="Drama"
-        data-title="Structures of Grief"
-        data-excerpt="Using architecture as a blueprint for emotional storytelling, this hypnotic feature creates a new vocabulary for loss — one built from concrete, shadow, and restraint."
-        data-meta="Jun 7 · 9 min read · Score: 9.0"
-        data-href="critique.html">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit12-800x450.jpg" alt="Structures of Grief">
-        </div>
-        <span class="label card__tag">Drama</span>
-        <h3 class="card__title">Structures of Grief</h3>
-        <p class="card__excerpt">Using architecture as a blueprint for emotional storytelling, this hypnotic feature creates a new vocabulary for loss.</p>
-        <div class="card__meta">
-          <span>Jun 7</span><span class="card__meta-dot"></span><span>9 min</span>
-          <span class="card__meta-dot"></span>
-          <span style="font-weight:700;color:var(--on-surface);">9.0</span>
-        </div>
-      </article>
-
-      <article class="card" data-group="critique-cards" data-category="foreign"
-        data-modal
-        data-img="images/crit13-800x450.jpg"
-        data-tag="Foreign Language"
-        data-title="La Dernière Lumière"
-        data-excerpt="A breathtaking French production that strips cinema back to its essentials: light, time, and the unspoken language between two people at the end of their lives."
-        data-meta="Jun 6 · 10 min read · Score: 9.6"
-        data-href="critique.html">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit13-800x450.jpg" alt="La Dernière Lumière">
-        </div>
-        <span class="label card__tag">Foreign Language</span>
-        <h3 class="card__title">La Dernière Lumière</h3>
-        <p class="card__excerpt">A breathtaking French production that strips cinema back to its essentials: light, time, and the unspoken.</p>
-        <div class="card__meta">
-          <span>Jun 6</span><span class="card__meta-dot"></span><span>10 min</span>
-          <span class="card__meta-dot"></span>
-          <span style="font-weight:700;color:var(--on-surface);">9.6</span>
-        </div>
-      </article>
-
-      <article class="card" data-group="critique-cards" data-category="documentary"
-        data-modal
-        data-img="images/crit14-800x450.jpg"
-        data-tag="Documentary"
-        data-title="Inside the Frame: Werner Herzog Speaks"
-        data-excerpt="An intimate portrait of one of cinema's most enduring and provocative voices, filmed over eighteen months in his home in the Bavarian Alps."
-        data-meta="Jun 5 · 7 min read · Score: 8.8"
-        data-href="critique.html">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit14-800x450.jpg" alt="Werner Herzog">
-        </div>
-        <span class="label card__tag">Documentary</span>
-        <h3 class="card__title">Inside the Frame: Werner Herzog Speaks</h3>
-        <p class="card__excerpt">An intimate portrait of one of cinema's most enduring and provocative voices, filmed over eighteen months.</p>
-        <div class="card__meta">
-          <span>Jun 5</span><span class="card__meta-dot"></span><span>7 min</span>
-          <span class="card__meta-dot"></span>
-          <span style="font-weight:700;color:var(--on-surface);">8.8</span>
-        </div>
-      </article>
-
-      <article class="card" data-group="critique-cards" data-category="animation"
-        data-modal
-        data-img="images/crit15-800x450.jpg"
-        data-tag="Animation"
-        data-title="Echoes in Watercolor"
-        data-excerpt="Studio Ghibli's latest rivals their finest work — a luminous meditation on the passage of time, rendered in hand-painted watercolor sequences of extraordinary beauty."
-        data-meta="Jun 4 · 8 min read · Score: 9.4"
-        data-href="critique.html">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit15-800x450.jpg" alt="Echoes in Watercolor">
-        </div>
-        <span class="label card__tag">Animation</span>
-        <h3 class="card__title">Echoes in Watercolor</h3>
-        <p class="card__excerpt">A luminous meditation on time, rendered in hand-painted watercolor sequences of extraordinary beauty.</p>
-        <div class="card__meta">
-          <span>Jun 4</span><span class="card__meta-dot"></span><span>8 min</span>
-          <span class="card__meta-dot"></span>
-          <span style="font-weight:700;color:var(--on-surface);">9.4</span>
-        </div>
-      </article>
-
-      <article class="card" data-group="critique-cards" data-category="thriller"
-        data-modal
-        data-img="images/crit16-800x450.jpg"
-        data-tag="Thriller"
-        data-title="The Pale Archive"
-        data-excerpt="An obsessive archivist discovers a film reel that shouldn't exist. What follows is sixty minutes of sustained dread, masterfully constructed through negative space and environmental sound."
-        data-meta="Jun 3 · 6 min read · Score: 8.1"
-        data-href="critique.html">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit16-800x450.jpg" alt="The Pale Archive">
-        </div>
-        <span class="label card__tag">Thriller</span>
-        <h3 class="card__title">The Pale Archive</h3>
-        <p class="card__excerpt">An obsessive archivist discovers a film reel that shouldn't exist. Sixty minutes of sustained dread.</p>
-        <div class="card__meta">
-          <span>Jun 3</span><span class="card__meta-dot"></span><span>6 min</span>
-          <span class="card__meta-dot"></span>
-          <span style="font-weight:700;color:var(--on-surface);">8.1</span>
-        </div>
-      </article>
-
-      <article class="card" data-group="critique-cards" data-category="drama"
-        data-modal
-        data-img="images/crit17-800x450.jpg"
-        data-tag="Drama"
-        data-title="Midnight Protocol"
-        data-excerpt="A slow-burn character study set entirely within a single night shift at a psychiatric hospital. Every frame of this debut is charged with latent menace and difficult compassion."
-        data-meta="Jun 2 · 9 min read · Score: 8.7"
-        data-href="critique.html">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit17-800x450.jpg" alt="Midnight Protocol">
-        </div>
-        <span class="label card__tag">Drama</span>
-        <h3 class="card__title">Midnight Protocol</h3>
-        <p class="card__excerpt">A slow-burn character study set entirely within a single night shift. Every frame charged with latent menace.</p>
-        <div class="card__meta">
-          <span>Jun 2</span><span class="card__meta-dot"></span><span>9 min</span>
-          <span class="card__meta-dot"></span>
-          <span style="font-weight:700;color:var(--on-surface);">8.7</span>
-        </div>
-      </article>
-
-      <article class="card" data-group="critique-cards" data-category="foreign"
-        data-modal
-        data-img="images/crit18-800x450.jpg"
-        data-tag="Foreign Language"
-        data-title="Der Stille Raum"
-        data-excerpt="A German co-production of rare formal precision. The film's architecture — long takes, minimal dialogue, immaculate framing — makes every cut feel like a small act of violence."
-        data-meta="Jun 1 · 7 min read · Score: 9.1"
-        data-href="critique.html">
-        <div class="card__thumb card__thumb--16-9">
-          <img src="images/crit18-800x450.jpg" alt="Der Stille Raum">
-        </div>
-        <span class="label card__tag">Foreign Language</span>
-        <h3 class="card__title">Der Stille Raum</h3>
-        <p class="card__excerpt">A German co-production of rare formal precision. Every cut feels like a small act of violence.</p>
-        <div class="card__meta">
-          <span>Jun 1</span><span class="card__meta-dot"></span><span>7 min</span>
-          <span class="card__meta-dot"></span>
-          <span style="font-weight:700;color:var(--on-surface);">9.1</span>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="pagination">
-      <button class="pagination__arrow">&lsaquo;</button>
-      <button class="pagination__btn is-active">01</button>
-      <button class="pagination__btn">02</button>
-      <button class="pagination__btn">03</button>
-      <span class="pagination__ellipsis">&hellip;</span>
-      <button class="pagination__btn">08</button>
-      <button class="pagination__arrow">&rsaquo;</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- Newsletter -->
-<div class="newsletter">
-  <p class="label label--white newsletter__eyebrow">The Silent Frame</p>
-  <h2 class="newsletter__title">Weekly Perspectives.</h2>
-  <p class="newsletter__sub">Join our weekly newsletter for curated breakdowns, deep-dives, and industry analysis every Tuesday morning.</p>
-  <form class="newsletter__form" onsubmit="return false;">
-    <input class="newsletter__input" type="email" placeholder="Email Address">
-    <button class="newsletter__submit">Subscribe</button>
-  </form>
-</div>
-
-<footer class="footer">
-  <div class="footer__inner">
-    <div class="footer__brand">
-      <span class="footer__logo">Cinema Vue</span>
-      <span class="footer__copy">&copy; 2026 Cinema Vue. The Silent Frame.</span>
-    </div>
-    <nav class="footer__links">
-      <a href="#" class="footer__link">Privacy Policy</a>
-      <a href="#" class="footer__link">Terms of Service</a>
-      <a href="#" class="footer__link">Contact</a>
-      <a href="#" class="footer__link">Newsletter</a>
     </nav>
-  </div>
-</footer>
 
-<!-- Modal -->
-<div id="modal-bg" class="modal-bg">
-  <div class="modal" style="position:relative;">
-    <button class="modal__close" aria-label="Close">&times;</button>
-    <img class="modal__img" src="" alt="">
-    <div class="modal__body">
-      <span class="tag modal__tag"></span>
-      <h2 class="modal__title"></h2>
-      <p class="modal__excerpt"></p>
-      <p class="modal__meta"></p>
+    <div class="wrap">
+      <div class="page-hero">
+        <p class="page-hero__eyebrow">Cinema Vue</p>
+        <h1 class="page-hero__title">Critiques</h1>
+        <p class="page-hero__sub">
+          Rigorous analysis of cinema's most significant releases — past and
+          present. Every frame considered, every performance examined.
+        </p>
+      </div>
     </div>
-    <div class="modal__foot">
-      <a href="#" class="btn btn--primary modal__read-btn">Read Full Critique</a>
-      <button class="btn btn--outline" onclick="document.getElementById('modal-bg').classList.remove('is-open');document.body.style.overflow='';">Close</button>
-    </div>
-  </div>
-</div>
 
-<script src="js/main.js"></script>
-</body>
+    <div class="wrap" style="padding-top: 32px">
+      <div class="filter-tabs" data-group="critique-cards">
+        <button class="filter-tab is-active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="drama">Drama</button>
+        <button class="filter-tab" data-filter="documentary">
+          Documentary
+        </button>
+        <button class="filter-tab" data-filter="thriller">Thriller</button>
+        <button class="filter-tab" data-filter="foreign">
+          Foreign Language
+        </button>
+        <button class="filter-tab" data-filter="animation">Animation</button>
+      </div>
+    </div>
+
+    <section class="section--sm">
+      <div class="wrap">
+        <a
+          href="critique.html?film=geometry_silence"
+          class="hero-editorial"
+          style="aspect-ratio: 21/8"
+        >
+          <img src="images/crit01-1200x500.jpg" alt="The Geometry of Silence" />
+          <div class="hero-editorial__overlay"></div>
+          <div class="hero-editorial__body">
+            <span class="tag tag--dark">Drama · Featured Review</span>
+            <h2 class="hero-editorial__title">
+              The Geometry of Silence: Framing the Void in Modern Noir
+            </h2>
+            <p class="hero-editorial__sub">
+              An exploration of how contemporary directors use negative space
+              and architectural geometry to heighten psychological isolation.
+            </p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section--sm">
+      <div class="wrap">
+        <div class="grid-3" id="critique-grid">
+          <article
+            class="card"
+            data-group="critique-cards"
+            data-category="drama"
+            data-modal
+            data-article="fragmented"
+            data-img="images/crit10-800x450.jpg"
+            data-tag="Drama"
+            data-title="Fragmented Realities"
+            data-excerpt="An unblinking look at the digital landscape, this debut feature is a recklessly assured exploration of identity, perception, and the stories we tell ourselves to survive."
+            data-meta="Jun 9 · 8 min read · Score: 9.2"
+            data-href="critique.html?film=fragmented"
+          >
+            <div class="card__thumb card__thumb--16-9">
+              <img src="images/crit10-800x450.jpg" alt="Fragmented Realities" />
+            </div>
+            <span class="label card__tag">Drama</span>
+            <h3 class="card__title">Fragmented Realities</h3>
+            <p class="card__excerpt">
+              A recklessly assured exploration of identity, perception, and the
+              stories we tell ourselves to survive.
+            </p>
+            <div class="card__meta">
+              <span>Jun 9</span><span class="card__meta-dot"></span
+              ><span>8 min</span>
+              <span class="card__meta-dot"></span>
+              <span style="font-weight: 700; color: var(--on-surface)"
+                >9.2</span
+              >
+            </div>
+          </article>
+
+          <article
+            class="card"
+            data-group="critique-cards"
+            data-category="thriller"
+            data-modal
+            data-article="last_reel"
+            data-img="images/crit11-800x450.jpg"
+            data-tag="Thriller"
+            data-title="The Last Reel"
+            data-excerpt="A subtle entry in the post-truth cinema of independent filmmakers — lean and quietly devastating in its accumulation of pressure and silence."
+            data-meta="Jun 8 · 6 min read · Score: 8.5"
+            data-href="critique.html?film=last_reel"
+          >
+            <div class="card__thumb card__thumb--16-9">
+              <img src="images/crit11-800x450.jpg" alt="The Last Reel" />
+            </div>
+            <span class="label card__tag">Thriller</span>
+            <h3 class="card__title">The Last Reel</h3>
+            <p class="card__excerpt">
+              Lean and quietly devastating in its accumulation of pressure and
+              silence.
+            </p>
+            <div class="card__meta">
+              <span>Jun 8</span><span class="card__meta-dot"></span
+              ><span>6 min</span>
+              <span class="card__meta-dot"></span>
+              <span style="font-weight: 700; color: var(--on-surface)"
+                >8.5</span
+              >
+            </div>
+          </article>
+
+          <article
+            class="card"
+            data-group="critique-cards"
+            data-category="drama"
+            data-modal
+            data-article="structures_grief"
+            data-img="images/crit12-800x450.jpg"
+            data-tag="Drama"
+            data-title="Structures of Grief"
+            data-excerpt="Using architecture as a blueprint for emotional storytelling, this hypnotic feature creates a new vocabulary for loss — one built from concrete, shadow, and restraint."
+            data-meta="Jun 7 · 9 min read · Score: 9.0"
+            data-href="critique.html?film=structures_grief"
+          >
+            <div class="card__thumb card__thumb--16-9">
+              <img src="images/crit12-800x450.jpg" alt="Structures of Grief" />
+            </div>
+            <span class="label card__tag">Drama</span>
+            <h3 class="card__title">Structures of Grief</h3>
+            <p class="card__excerpt">
+              Using architecture as a blueprint for emotional storytelling, this
+              hypnotic feature creates a new vocabulary for loss.
+            </p>
+            <div class="card__meta">
+              <span>Jun 7</span><span class="card__meta-dot"></span
+              ><span>9 min</span>
+              <span class="card__meta-dot"></span>
+              <span style="font-weight: 700; color: var(--on-surface)"
+                >9.0</span
+              >
+            </div>
+          </article>
+        </div>
+
+        <div class="pagination">
+          <button class="pagination__btn is-active">01</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__logo">Cinema Vue</span>
+          <span class="footer__copy"
+            >&copy; 2026 Cinema Vue. The Silent Frame.</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <div id="modal-bg" class="modal-bg">
+      <div class="modal" style="position: relative">
+        <button class="modal__close" aria-label="Close">&times;</button>
+        <img class="modal__img" src="" alt="" />
+        <div class="modal__body">
+          <span class="tag modal__tag"></span>
+          <h2 class="modal__title"></h2>
+          <p class="modal__excerpt"></p>
+          <p class="modal__meta"></p>
+        </div>
+        <div class="modal__foot">
+          <a href="#" class="btn btn--primary modal__read-btn"
+            >Read Full Critique</a
+          >
+          <button
+            class="btn btn--outline"
+            onclick="
+              document.getElementById('modal-bg').classList.remove('is-open');
+              document.body.style.overflow = '';
+            "
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/filmler.js"></script>
+    <script src="js/makaleler.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>
